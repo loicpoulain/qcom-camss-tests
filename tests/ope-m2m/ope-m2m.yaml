@@ -1,0 +1,45 @@
+metadata:
+  format: Lava-Test Test Definition 1.0
+  name: ope-m2m
+  description: "Functional tests of the CAMSS Offline Processing Engine
+                (OPE): process frames with camss-isp-m2m across sizes,
+                formats, scaling, crop, compose, ISP parameters and
+                pipeline depths, and check the kernel log."
+  os:
+    - debian
+    - ubuntu
+    - fedora
+    - openembedded
+  scope:
+    - functional
+    - performance
+  devices:
+    - all
+
+params:
+  # Path to the camss-isp-m2m binary. Empty: use the prebuilt one in
+  # bin/<arch>/ of this repository, then look it up in PATH.
+  M2M_BIN: ""
+  # Frames processed by each test case.
+  FRAMES: "10"
+  # Comma separated test groups (simple, formats, scaling, crop, compose,
+  # colorbar, params, pipeline, stress), or "all".
+  GROUPS: "simple,formats,scaling,crop,compose,colorbar,params,pipeline"
+  # Duration in seconds of the stress test.
+  STRESS_DURATION: "30"
+  # Timeout in seconds for each test case.
+  TIMEOUT: "120"
+  # Save the colour bar input and output frames as PGM/PPM.
+  SAVE_IMAGE: "true"
+
+# A static camss-isp-m2m is provided for aarch64 in bin/, other
+# architectures need it in the image or the job (see M2M_BIN).
+# media-ctl (v4l-utils) is used to find the OPE media device.
+install:
+  deps:
+    - v4l-utils
+
+run:
+  steps:
+    - cd ./tests/ope-m2m
+    - ./ope-m2m.sh ${M2M_BIN:+-b "${M2M_BIN}"} -n "${FRAMES}" -g "${GROUPS}" -T "${STRESS_DURATION}" -i "${SAVE_IMAGE}" -t "${TIMEOUT}"

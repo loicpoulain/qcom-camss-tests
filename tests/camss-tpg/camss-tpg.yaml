@@ -1,0 +1,32 @@
+metadata:
+  format: Lava-Test Test Definition 1.0
+  name: camss-tpg
+  description: "CAMSS hardware test pattern generator: patterns, formats,
+                sizes and routes, with byte exact and consistency checks.
+                Skipped on platforms without TPG."
+  os:
+    - debian
+    - ubuntu
+    - fedora
+    - openembedded
+  scope:
+    - functional
+  devices:
+    - all
+
+params:
+  # Regex filters (grep -E) on TPG and route names.
+  TPGS: ""
+  ROUTES: ""
+  FRAMES: "30"
+  # v4l2-ctl or yavta.
+  TOOL: "v4l2-ctl"
+
+install:
+  deps:
+    - v4l-utils
+
+run:
+  steps:
+    - cd ./tests/camss-tpg
+    - ./camss-tpg.sh ${TPGS:+-s "${TPGS}"} ${ROUTES:+-r "${ROUTES}"} -n "${FRAMES}" -T "${TOOL}"

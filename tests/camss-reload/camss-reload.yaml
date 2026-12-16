@@ -1,0 +1,35 @@
+metadata:
+  format: Lava-Test Test Definition 1.0
+  name: camss-reload
+  description: "CAMSS unload/reload (rmmod/modprobe or unbind/bind)
+                stability test."
+  os:
+    - debian
+    - ubuntu
+    - fedora
+    - openembedded
+  scope:
+    - functional
+  devices:
+    - all
+
+params:
+  ITERATIONS: "10"
+  # Comma separated: bind (sysfs unbind/bind), module (rmmod/modprobe).
+  MODES: "bind,module"
+  # Modules to unload in order, loaded in reverse order.
+  MODULES: "qcom_camss"
+  # Run camss-simple-capture after each reload.
+  CAPTURE: "false"
+  # Kill userspace processes holding CAMSS nodes instead of skipping.
+  FORCE: "false"
+
+install:
+  deps:
+    - v4l-utils
+    - kmod
+
+run:
+  steps:
+    - cd ./tests/camss-reload
+    - ./camss-reload.sh -i "${ITERATIONS}" -M "${MODES}" -f "${FORCE}" -m "${MODULES}" -c "${CAPTURE}"

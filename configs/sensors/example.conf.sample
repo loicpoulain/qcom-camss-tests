@@ -1,0 +1,21 @@
+# Sensor config for camss-pipeline: configs/<sensor driver>.conf, where
+# the driver is the first word of the sensor entity name ("imx219 2-0010"),
+# or msm_tpg.conf for the CAMSS TPGs. Everything is optional.
+
+# Controls set on the sensor during the captures, and after them.
+#SENSOR_CTRLS="test_pattern=1"
+#SENSOR_CTRLS_RESET="test_pattern=0"
+
+# Modes to test, as <mbus code>/<width>x<height> (default: all modes
+# enumerated by the sensor), and the mode used to test all routes
+# (default: the first one).
+#MODES="SRGGB10_1X10/1640x1232 SRGGB8_1X8/640x480"
+#ROUTE_MODE=SRGGB10_1X10/1640x1232
+
+# Size used for sources with a continuous size range (default 1920x1080).
+#DEFAULT_SIZE=1920x1080
+
+# Reference frame digests (with a test pattern), per mode.
+#MD5_SRGGB10_1X10_1640x1232=...
+
+# camss-capture settings: FRAMES, MAX_DROPPED.

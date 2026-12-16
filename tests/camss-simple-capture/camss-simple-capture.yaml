@@ -1,0 +1,33 @@
+metadata:
+  format: Lava-Test Test Definition 1.0
+  name: camss-simple-capture
+  description: "Capture from each CAMSS sensor/TPG through the default path
+                (first route, one mode)."
+  os:
+    - debian
+    - ubuntu
+    - fedora
+    - openembedded
+  scope:
+    - functional
+  devices:
+    - all
+
+params:
+  # Regex filter (grep -E) on source entity names.
+  SENSORS: ""
+  # "true": sensor test pattern and reference digests, instead of the real
+  # image.
+  TEST_PATTERN: "false"
+  FRAMES: "30"
+  # v4l2-ctl or yavta.
+  TOOL: "v4l2-ctl"
+
+install:
+  deps:
+    - v4l-utils
+
+run:
+  steps:
+    - cd ./tests/camss-simple-capture
+    - ./camss-simple-capture.sh ${SENSORS:+-s "${SENSORS}"} -p "${TEST_PATTERN}" -n "${FRAMES}" -T "${TOOL}"

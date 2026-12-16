@@ -1,0 +1,40 @@
+metadata:
+  format: Lava-Test Test Definition 1.0
+  name: v4l2-compliance
+  description: "Run v4l2-compliance on all media controller and V4L2
+                device nodes (media, video, v4l-subdev, ...)."
+  os:
+    - debian
+    - ubuntu
+    - fedora
+    - openembedded
+  scope:
+    - functional
+  devices:
+    - all
+
+params:
+  # Comma separated list of media driver names to test (e.g. qcom-camss).
+  # Empty: test all nodes.
+  DRIVER: ""
+  # Run streaming tests on video nodes (v4l2-compliance -s).
+  STREAMING: "false"
+  # Report each individual v4l2-compliance test as a LAVA test case.
+  PER_TEST: "false"
+  # Timeout in seconds for each v4l2-compliance run.
+  TIMEOUT: "300"
+  # Extra arguments passed to v4l2-compliance.
+  EXTRA_ARGS: ""
+
+# Installed by LAVA with the distro package manager (apt/dnf) when the
+# image supports it. On images without a package manager (OE, ramdisk),
+# v4l-utils must be part of the image; set skip_install: true in the job
+# definition for those.
+install:
+  deps:
+    - v4l-utils
+
+run:
+  steps:
+    - cd ./tests/v4l2-compliance
+    - ./v4l2-compliance.sh -d "${DRIVER}" -s "${STREAMING}" -p "${PER_TEST}" -t "${TIMEOUT}" -a "${EXTRA_ARGS}"

@@ -1,0 +1,35 @@
+metadata:
+  format: Lava-Test Test Definition 1.0
+  name: camss-pipeline
+  description: "Capture from every CAMSS sensor, in its modes and through
+                every route, discovered from the media graph."
+  os:
+    - debian
+    - ubuntu
+    - fedora
+    - openembedded
+  scope:
+    - functional
+  devices:
+    - all
+
+params:
+  # Regex filters (grep -E) on sensor entity, route and mode names.
+  SENSORS: ""
+  ROUTES: ""
+  MODES: ""
+  # "true": all routes in all modes, instead of all modes on the first
+  # route and one mode on all routes.
+  ALL: "false"
+  FRAMES: "30"
+  # v4l2-ctl or yavta.
+  TOOL: "v4l2-ctl"
+
+install:
+  deps:
+    - v4l-utils
+
+run:
+  steps:
+    - cd ./tests/camss-pipeline
+    - ./camss-pipeline.sh ${SENSORS:+-s "${SENSORS}"} ${ROUTES:+-r "${ROUTES}"} ${MODES:+-f "${MODES}"} $([ "${ALL}" = true ] && echo -a) -n "${FRAMES}" -T "${TOOL}"
